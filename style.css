@@ -113,6 +113,7 @@ body{
     font-size: 20px;
     color: var(--accent);
     text-shadow: 2px 2px 0 #000;
+    margin-top: 32px;
 }
 .about{
     max-width: 700px;
@@ -143,11 +144,23 @@ body{
 }
 
 .subject{
-    width: 120px;
+    width: 180px;
     color: var(--text);
 }
 .grade{
     color: var(--accent);
     width: 30px;
     text-align: right;
+    font-size: 32px;
+}
+.footer{
+    background-color: #0e1111;
+    display: flex;
+    margin-top: 50px;
+    font-family: "VT323", monospace;
+    font-size: 32px;
+}
+.footer p{
+    padding: 5px;
+    color: var(--text);
 }
