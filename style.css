@@ -1,3 +1,12 @@
+:root {
+  --bg: #1a1c2c;
+  --panel: #29366f;
+  --accent: #ffcd75;
+  --text: #f4f4f4;
+  --link: #41a6f6;
+  --good: #38b764;
+}
+
 html{
     background-color: var(--bg);
     font-family: "Press Start 2P", system-ui;
@@ -6,19 +15,17 @@ html{
 body{
     margin: 0;
 }
+@media (prefers-reduced-motion: reduce) {
+    html{
+        scroll-behavior: auto;
+    }
+}
 
 .link{
     color: var(--link);
 }
 
-:root {
-  --bg: #1a1c2c;
-  --panel: #29366f;
-  --accent: #ffcd75;
-  --text: #f4f4f4;
-  --link: #41a6f6;
-}
-
+/* ---------- Header ---------- */
 .header{
     display: flex;
     justify-content: space-between;
@@ -58,13 +65,16 @@ body{
     color: var(--accent);
     text-shadow: 2px 2px 0 #000;
 }
+
+/* ---------- Hero ---------- */
 .hero{
-    min-height: 80vh;
+    min-height: 70vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
+    padding: 0 16px;
 }
 .hero h1{
     color: var(--accent);
@@ -72,7 +82,7 @@ body{
 }
 .tagline{
     color: var(--text);
-    margin: 20px;
+    margin: 20px 20px 32px;
 }
 .start{
     display: inline-block;
@@ -97,6 +107,8 @@ body{
     outline: 4px solid var(--text);
     outline-offset: 4px;
 }
+
+/* ---------- Panel ---------- */
 .panel{
     background-color: var(--panel);
     border: 4px solid var(--text);
@@ -113,54 +125,204 @@ body{
     font-size: 20px;
     color: var(--accent);
     text-shadow: 2px 2px 0 #000;
-    margin-top: 32px;
+    margin: 32px 0 16px;
 }
-.about{
+.panel h3:first-child{
+    margin-top: 0;
+}
+
+/* ---------- Sections ---------- */
+.about,
+.projects,
+.contact{
     max-width: 700px;
-    margin: 0 auto;
+    margin: 0 auto 64px;
+    padding: 0 16px;
     font-size: 24px;
+    scroll-margin-top: 90px;
 }
-.about h2{
+.about h2,
+.projects h2,
+.contact h2{
     color: var(--accent);
     text-shadow: 2px 2px 0 #000;
     font-size: 24px;
 }
-.fill {
-    width: calc(var(--grade) / 9 * 100%);
-    height: 100%;
-    background-color: var(--accent);
-}
+
+/* ---------- GCSE bars ---------- */
 .gcse-row{
     display: flex;
     align-items: center;
     margin-bottom: 10px;
     gap: 16px;
 }
+.subject{
+    flex: 0 0 180px;
+    color: var(--text);
+}
 .bar{
     flex: 1;
+    min-width: 0;
     background-color: var(--bg);
     border: 4px solid var(--text);
     height: 24px;
 }
-
-.subject{
-    width: 180px;
-    color: var(--text);
+.fill{
+    width: calc(var(--grade) / 9 * 100%);
+    height: 100%;
+    background-color: var(--accent);
+    /* dark stripes split the bar into blocks, like an old health bar */
+    background-image: repeating-linear-gradient(
+        to right,
+        transparent 0 16px,
+        var(--bg) 16px 20px
+    );
 }
+.fill.high{ background-color: var(--good); }
+.fill.mid{ background-color: var(--accent); }
+.fill.low{ background-color: var(--link); }
 .grade{
     color: var(--accent);
-    width: 30px;
+    flex: 0 0 30px;
     text-align: right;
     font-size: 32px;
 }
+
+/* ---------- Projects ---------- */
+.project-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+.project{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.project:hover{
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #000;
+}
+.project h3{
+    font-size: 16px;
+    margin: 8px 0 0;
+}
+.shot{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 140px;
+    border: 4px solid var(--text);
+    color: var(--text);
+    font-family: "Press Start 2P", system-ui;
+    font-size: 12px;
+    text-shadow: 2px 2px 0 #000;
+    /* checkerboard placeholder, replace with an <img> later */
+    background-color: var(--bg);
+    background-image:
+        repeating-conic-gradient(#232640 0 25%, var(--bg) 0 50%);
+    background-size: 16px 16px;
+}
+.shot img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+}
+.project-name{
+    color: var(--accent);
+    font-size: 28px;
+}
+.tech{
+    color: var(--text);
+    opacity: 0.8;
+}
+.project-links{
+    display: flex;
+    gap: 24px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+.locked{
+    opacity: 0.6;
+}
+.locked:hover{
+    transform: none;
+    box-shadow: 4px 4px 0 #000;
+}
+
+/* ---------- Contact ---------- */
+.contact-list{
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+}
+.contact-list li{
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+.label{
+    color: var(--accent);
+}
+
+/* ---------- Footer ---------- */
 .footer{
     background-color: #0e1111;
-    display: flex;
-    margin-top: 50px;
+    padding: 16px 24px;
     font-family: "VT323", monospace;
-    font-size: 32px;
+    font-size: 28px;
+    text-align: center;
 }
 .footer p{
-    padding: 5px;
+    margin: 4px 0;
     color: var(--text);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px){
+    .header{
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+    .header ul{
+        gap: 12px;
+        font-size: 12px;
+    }
+    .logo{
+        font-size: 14px;
+    }
+    .hero h1{
+        font-size: 22px;
+    }
+    .tagline{
+        font-size: 12px;
+    }
+    .start{
+        font-size: 14px;
+    }
+    .panel{
+        padding: 16px;
+    }
+    .panel h3{
+        font-size: 14px;
+    }
+    .gcse-row{
+        gap: 8px;
+    }
+    .subject{
+        flex-basis: 100px;
+        font-size: 20px;
+    }
+    .grade{
+        flex-basis: 20px;
+        font-size: 24px;
+    }
+    .fill{
+        background-image: repeating-linear-gradient(
+            to right,
+            transparent 0 12px,
+            var(--bg) 12px 16px
+        );
+    }
 }
