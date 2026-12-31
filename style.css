@@ -1,3 +1,4 @@
+
 :root {
   --bg: #1a1c2c;
   --panel: #29366f;
@@ -6,7 +7,7 @@
   --link: #41a6f6;
   --good: #38b764;
 }
-
+ 
 html{
     background-color: var(--bg);
     font-family: "Press Start 2P", system-ui;
@@ -20,11 +21,11 @@ body{
         scroll-behavior: auto;
     }
 }
-
+ 
 .link{
     color: var(--link);
 }
-
+ 
 /* ---------- Header ---------- */
 .header{
     display: flex;
@@ -65,7 +66,7 @@ body{
     color: var(--accent);
     text-shadow: 2px 2px 0 #000;
 }
-
+ 
 /* ---------- Hero ---------- */
 .hero{
     min-height: 70vh;
@@ -107,7 +108,7 @@ body{
     outline: 4px solid var(--text);
     outline-offset: 4px;
 }
-
+ 
 /* ---------- Panel ---------- */
 .panel{
     background-color: var(--panel);
@@ -130,7 +131,7 @@ body{
 .panel h3:first-child{
     margin-top: 0;
 }
-
+ 
 /* ---------- Sections ---------- */
 .about,
 .projects,
@@ -148,7 +149,7 @@ body{
     text-shadow: 2px 2px 0 #000;
     font-size: 24px;
 }
-
+ 
 /* ---------- GCSE bars ---------- */
 .gcse-row{
     display: flex;
@@ -187,7 +188,7 @@ body{
     text-align: right;
     font-size: 32px;
 }
-
+ 
 /* ---------- Projects ---------- */
 .project-grid{
     display: grid;
@@ -250,7 +251,7 @@ body{
     transform: none;
     box-shadow: 4px 4px 0 #000;
 }
-
+ 
 /* ---------- Contact ---------- */
 .contact-list{
     list-style: none;
@@ -264,7 +265,7 @@ body{
 .label{
     color: var(--accent);
 }
-
+ 
 /* ---------- Footer ---------- */
 .footer{
     background-color: #0e1111;
@@ -277,7 +278,7 @@ body{
     margin: 4px 0;
     color: var(--text);
 }
-
+ 
 /* ---------- Mobile ---------- */
 @media (max-width: 600px){
     .header{
